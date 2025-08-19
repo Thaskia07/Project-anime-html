@@ -1,0 +1,612 @@
+/* Reset & font */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #111;
+  color: #fff;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 50px;  /* padding lebih besar → header lebih tinggi */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.85);
+  z-index: 1000;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+/* Judul */
+header h1 {
+  font-size: 32px;   /* font lebih besar */
+  color: #ffcc00;
+  text-shadow: 2px 2px 6px #000;
+}
+
+/* Navigasi */
+nav {
+  display: flex;
+  gap: 18px;  /* jarak antar link sedikit lebih longgar */
+  align-items: center;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 14px; /* padding link lebih nyaman */
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+  background: #ffcc00;
+  color: #111;
+  transform: translateY(-2px);
+}
+
+/* Tombol Logout */
+.logout {
+  background: #ff4757;
+  border: none;
+  padding: 10px 16px;  /* lebih besar supaya seimbang */
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.logout:hover {
+  background: #e84118;
+  transform: translateY(-2px);
+}
+
+/* Tambahkan padding-top ke body agar konten tidak tertutup header */
+body {
+  padding-top: 100px; /* sesuaikan dengan tinggi header yang lebih besar */
+}
+/* Tambahkan padding-top ke body agar konten tidak tertutup header */
+body {
+  padding-top: 80px; /* sesuaikan dengan tinggi header */
+}
+/* Hero Section */
+.hero {
+  position: relative;
+  margin-top: 80px;
+  height: 90vh;
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.5);
+  animation: zoom 20s infinite alternate;
+}
+
+@keyframes zoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  animation: fadeIn 2s ease forwards;
+}
+
+.hero-text h2 {
+  font-size: 48px;
+  color: #ffcc00;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 8px #000;
+}
+
+.hero-text p {
+  font-size: 20px;
+  text-shadow: 1px 1px 5px #000;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(20px);}
+  100% { opacity: 1; transform: translateY(0);}
+}
+
+/* Intro */
+.intro {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.intro h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+  color: #ffcc00;
+}
+
+.intro p {
+  font-size: 18px;
+  color: #fff;
+}
+
+/* Anime Cards */
+.anime-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  background: #222;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 12px 20px rgba(255,204,0,0.4);
+}
+
+.card img {
+  width: 100%;
+  display: block;
+}
+
+.card h3 {
+  color: #ffcc00;
+  margin: 10px;
+  text-align: center;
+}
+
+/* Footer */
+footer {
+  background: #111;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+}
+
+
+/* Container filter/search */
+#search,
+#genre-filter {
+  width: 200px;
+  padding: 8px 12px;
+  margin: 10px 10px 20px 0;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #111;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+#search::placeholder {
+  color: #aaa;
+}
+
+/* Hover & focus effect */
+#search:hover,
+#genre-filter:hover,
+#search:focus,
+#genre-filter:focus {
+  border-color: #ffcc00;
+  box-shadow: 0 0 8px rgba(255, 204, 0, 0.5);
+}
+
+/* Genre dropdown */
+#genre-filter {
+  cursor: pointer;
+}
+
+/* Load More button */
+#load-more {
+  display: block;
+  margin: 20px auto;
+  padding: 10px 20px;
+  background: #ffcc00;
+  color: #111;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#load-more:hover {
+  background: #e6b800;
+  transform: translateY(-2px);
+}
+
+/* Body login dengan background gambar animasi */
+body.login-page {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Layer background animasi */
+body.login-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('bg1.jpg') center/cover no-repeat;
+  animation: bgSlide 20s infinite;
+  z-index: -1;
+  filter: brightness(0.5); /* buat kotak login lebih terlihat */
+}
+
+/* Animasi pergantian gambar (ubah url sesuai gambar kamu) */
+@keyframes bgSlide {
+  0%   { background-image: url('anim6.jpg'); }
+  25%  { background-image: url('anim7.jpg'); }
+  50%  { background-image: url('anim6.jpg'); }
+  75%  { background-image: url('anim8.jpg'); }
+  100% { background-image: url('anim9.jpg'); }
+  /* bisa pakai lebih banyak gambar sesuai kebutuhan */
+  /* bisa tambahkan background-position untuk efek gerak */
+}
+
+/* Kotak login */
+.login-container {
+  position: relative;
+  background: rgba(0,0,0,0.7);
+  padding: 40px 30px;
+  border-radius: 16px;
+  width: 360px;
+  max-width: 90%;
+  text-align: center;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+  animation: fadeIn 1s ease forwards;
+  z-index: 1;
+}
+
+/* Judul login */
+.login-container h2 {
+  font-size: 32px;
+  color: #ffcc00;
+  margin-bottom: 25px;
+  text-shadow: 2px 2px 6px #000;
+}
+
+/* Input fields */
+.login-container input {
+  width: 90%;
+  padding: 14px;
+  margin: 12px 0;
+  border: 1px solid #444;
+  border-radius: 10px;
+  outline: none;
+  background: #111;
+  color: #fff;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.login-container input:focus {
+  border-color: #ffcc00;
+  box-shadow: 0 0 8px rgba(255,204,0,0.5);
+}
+
+/* Login button */
+.login-container button {
+  width: 95%;
+  padding: 14px;
+  background: #ffcc00;
+  color: #111;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.login-container button:hover {
+  background: #e6b800;
+  transform: translateY(-2px);
+}
+
+/* Links */
+.login-container p {
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.login-container a {
+  color: #ffcc00;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.login-container a:hover {
+  text-decoration: underline;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Error message */
+.error {
+  color: #ff4d4d;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+
+/* --- Main About Section --- */
+.about-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 120px 20px 50px; /* 120px top = header space */
+  text-align: center;
+}
+
+.about-hero h2 {
+  font-size: 48px;
+  color: #ffcc00;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 8px #000;
+}
+
+.about-hero p {
+  font-size: 20px;
+  color: #ddd;
+  margin-bottom: 40px;
+}
+
+/* --- About Content Cards --- */
+.about-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  text-align: left;
+}
+
+.about-content .card {
+  background: #222;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(255,204,0,0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.about-content .card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 25px rgba(255,204,0,0.4);
+}
+
+.about-content .card h3 {
+  color: #ffcc00;
+  margin-bottom: 15px;
+  font-size: 22px;
+}
+
+.about-content .card p,
+.about-content .card ul {
+  font-size: 16px;
+  color: #ddd;
+}
+
+.about-content .card ul li {
+  margin-bottom: 8px;
+}
+
+.about-content .card a {
+  color: #0af;
+  text-decoration: underline;
+  transition: color 0.3s;
+}
+
+.about-content .card a:hover {
+  color: #ffcc00;
+}
+
+
+
+/* Language Switch Buttons */
+.lang-switch {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 20px 30px 0 30px;
+}
+
+.lang-switch button {
+  padding: 8px 16px;
+  border: 2px solid #ffcc00;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: #ffcc00;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.lang-switch button:hover {
+  background-color: #ffcc00;
+  color: #111;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 204, 0, 0.5);
+}
+
+.lang-switch button.active {
+  background-color: #ffcc00;
+  color: #111;
+}
+
+/* Card Hover Effect */
+.about-content .card {
+  background: #222;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.about-content .card:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(255,204,0,0.5);
+}
+
+/* FAQ Accordion */
+.about-faq {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.about-faq h3 {
+  font-size: 28px;
+  color: #ffcc00;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.faq-item {
+  margin-bottom: 15px;
+  border-radius: 8px;
+  background-color: #222;
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  padding: 12px 20px;
+  background-color: #333;
+  color: #ffcc00;
+  font-weight: 600;
+  font-size: 16px;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.faq-question:hover {
+  background-color: #444;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 20px;
+  background-color: #222;
+  color: #fff;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.faq-answer p {
+  padding: 10px 0;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 200px;
+  padding: 10px 20px;
+}
+
+/* Fade-in Animation */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Back to Top Button */
+#backToTop {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: #ffcc00;
+  color: #111;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: none;
+  font-size: 20px;
+  box-shadow: 0 4px 12px rgba(255,204,0,0.5);
+  z-index: 1000;
+}
+#backToTop:hover {
+  background-color: #e6b800;
+  transform: translateY(-2px);
+}
+
+
+/* Modal Style */
+.modal {
+  display: none; 
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  overflow: auto;
+}
+
+.modal-content {
+  background: #1e1e1e;
+  color: #fff;
+  margin: 5% auto;
+  padding: 20px;
+  width: 60%;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.6);
+  text-align: center;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal-content p {
+  margin: 8px 0;
+}
+
+#close-modal {
+  float: right;
+  font-size: 28px;
+  cursor: pointer;
+  color: #ff5555;
+}
+
+#close-modal:hover {
+  color: #ff8888;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}

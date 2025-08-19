@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnimeApp - Daftar Anime</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>AnimeApp</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="anime.html">Anime</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Daftar Anime Populer</h2>
+  <!-- Input Search -->
+    <input type="text" id="search" placeholder="Search anime...">
+
+    <!-- Dropdown Genre Filter -->
+    <select id="genre-filter">
+      <option value="">All Genres</option>
+    </select>
+
+    <!-- Anime List -->
+    <div id="anime-list"></div>
+
+      <!-- Modal Detail Anime -->
+      <div id="anime-detail-modal" class="modal">
+        <div class="modal-content">
+          <span id="close-modal">&times;</span>
+          <img id="detail-image" src="" alt="Anime Image" style="width:200px; border-radius:10px; margin-bottom:15px;">
+          <h2 id="detail-title"></h2>
+          <p><strong>Sinopsis:</strong> <span id="detail-sinopsis"></span></p>
+          <p><strong>Episode:</strong> <span id="detail-episodes"></span></p>
+          <p><strong>Rating:</strong> <span id="detail-rating"></span></p>
+          <p><strong>Studio:</strong> <span id="detail-studio"></span></p>
+          <a id="detail-trailer" href="#" target="_blank" style="display:none; margin-top:15px; padding:8px 15px; background:#0af; color:#fff; border-radius:6px; text-decoration:none;">
+            Lihat Trailer
+          </a>
+        </div>
+      </div>
+
+
+    <!-- Load More Button -->
+    <button id="load-more">Load More</button>
+  </main>
+
+  <footer>
+    <p>© 2025 AnimeApp| Thaskia Meuthia Ramadhini</p>
+  </footer>
+
+  <script src="anime.js"></script>
+</body>
+</html>
